@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campus X · Assistant documentaire</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href="#assistant"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#075e55"/><g stroke="white" stroke-width="1.8" stroke-linejoin="round" fill="none"><path d="M8 14l12-6 12 6-12 6zM8 19v8l12 6 12-6v-8M20 20v13M12 18v7l5 2.5M28 18v7l-5 2.5"/></g></svg>Campus X</a>
+<nav><a href="#assistant">Assistant</a><a href="#corpus">Corpus</a><a href="#comparaison">Comparaison</a></nav>
+<div class="local">Mode local</div>
+</div></header>
+<main>
+<section id="assistant">
+<div class="hero">
+<div class="kicker">Université X</div>
+<h1>Votre assistant<br><em>documentaire</em></h1>
+<p>Posez une question sur la vie universitaire.<br>Chaque réponse s’appuie sur les textes du corpus.</p>
+</div>
+<form id="ask">
+<textarea id="question" rows="2" aria-label="Votre question" placeholder="Que souhaitez-vous savoir ?" minlength="3" maxlength="400" required></textarea>
+<div class="row"><span id="stats"></span><button type="submit">Rechercher <span data-icon="arrow"></span></button></div>
+</form>
+<div role="status" id="status"></div>
+<div id="result"></div>
+<div id="examples">
+<h2>Questions suggérées</h2>
+<div class="grid" id="suggestions"></div>
+</div>
+</section>
+<section id="corpus" hidden>
+<div class="kicker">Université X</div><h1>Corpus <em>documentaire</em></h1>
+<p>Consultez les textes originaux par document et par section.</p>
+<input type="search" id="filter" placeholder="Filtrer les documents et les passages…" aria-label="Filtrer le corpus">
+<div id="documents"></div>
+</section>
+<section id="comparaison" hidden>
+<div class="kicker">Évaluation</div><h1>Avec et sans <em>documents</em></h1>
+<p>Deux réponses de Qwen3 1.7B à chaque question du jeu de test.</p>
+<div id="metrics"></div>
+<div id="comparison"></div>
+</section>
+</main>
+<footer><span>Université X · Corpus fictif</span><span>Qwen3 1.7B <b>+</b> EmbeddingGemma</span></footer>
+</body>
+</html>

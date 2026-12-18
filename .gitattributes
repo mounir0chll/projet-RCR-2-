@@ -1,0 +1,4 @@
+* text=auto
+corpus*/** -text
+*.bat text eol=crlf
+*.pdf binary

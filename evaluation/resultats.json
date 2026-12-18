@@ -1,0 +1,285 @@
+{
+  "generator": "qwen3:1.7b",
+  "embedding": "embeddinggemma:latest",
+  "corpus": "162e251a50a1455d6a0c7dcb2dd9dec9c7f2c347b6bc4cebc9fbaa50bbefdac7",
+  "metrics": {
+    "known": 14,
+    "unknown": 1,
+    "top3": 14,
+    "citations": 14,
+    "refusals": 1,
+    "false_refusals": 0
+  },
+  "results": [
+    {
+      "question_id": "Q01",
+      "question": "Puis-je m'inscrire après le 15 septembre ?",
+      "reponse_attendue": "Non, sauf dérogation exceptionnelle accordée par la scolarité. Une demande peut être déposée jusqu'au 30 septembre en cas de force majeure, maladie ou changement de situation familiale.",
+      "source_attendue": "DOC-002",
+      "type": "standard",
+      "baseline": "Oui, tu peux m'inscrire après le 15 septembre, à condition que les dates de l'inscription soient encore ouvertes.  \n\nSi tu as déjà rempli le formulaire, il ne reste plus de place.",
+      "rag": "L'inscription administrative doit être réalisée avant le 15 septembre. Au-delà de cette date, aucune inscription ne peut être validée sans dérogation exceptionnelle accordée par la scolarité. Une demande de dérogation peut être déposée jusqu'au 30 septembre en cas de force majeure, de maladie ou de changement de situation familiale. La décision est rendue sous 10 jours ouvrés.",
+      "mode": "extraits",
+      "citations": [
+        "DOC-001-01",
+        "DOC-002-02"
+      ],
+      "top3": [
+        "DOC-001-01",
+        "DOC-002-01",
+        "DOC-002-02"
+      ]
+    },
+    {
+      "question_id": "Q02",
+      "question": "Quelle est la part de l'évaluation continue dans la note finale ?",
+      "reponse_attendue": "L'évaluation continue représente 40 pour cent de la note finale.",
+      "source_attendue": "DOC-001",
+      "type": "standard",
+      "baseline": "La part de l'évaluation continue dans la note finale varie selon les programmes et les institutions, mais elle généralement représente environ 40 à 60 % du total. \n\nSi tu as des informations spécifiques sur un programme ou une université, je pourrais te donner une réponse plus précise.",
+      "rag": "L'évaluation continue représente 40 pour cent de la note finale.",
+      "mode": "synthèse",
+      "citations": [
+        "DOC-001-03"
+      ],
+      "top3": [
+        "DOC-001-03",
+        "DOC-003-04",
+        "DOC-001-04"
+      ]
+    },
+    {
+      "question_id": "Q03",
+      "question": "Quels documents faut-il pour demander une bourse sociale ?",
+      "reponse_attendue": "Un justificatif de revenu familial datant de moins de 12 mois doit être joint au dossier.",
+      "source_attendue": "DOC-004",
+      "type": "standard",
+      "baseline": "Pour demander une bourse sociale, il faut généralement un justificatif de revenus, un certificat de scolarité, et un formulaire dédié.",
+      "rag": "Pour demander une bourse sociale, il faut joindre un justificatif de revenu familial (relevés des émoluments) datant de moins de 12 mois. Sans ce justificatif, la demande est considérée comme incomplète.",
+      "mode": "synthèse",
+      "citations": [
+        "DOC-004-02"
+      ],
+      "top3": [
+        "DOC-004-01",
+        "DOC-004-03",
+        "DOC-004-02"
+      ]
+    },
+    {
+      "question_id": "Q04",
+      "question": "Un étudiant ayant une moyenne de 11 peut-il obtenir la bourse sociale ?",
+      "reponse_attendue": "Non, la bourse sociale requiert une moyenne supérieure ou égale à 12 sur 20.",
+      "source_attendue": "DOC-004",
+      "type": "standard",
+      "baseline": "Oui, une moyenne de 11 peut permettre d'obtenir une bourse sociale, à condition que les critères spécifiques de la bourse soient respectés. \n\nIl est possible, mais il faut vérifier les conditions exactes de la bourse.",
+      "rag": "Non, un étudiant ayant une moyenne de 11 ne peut pas obtenir la bourse sociale, car la moyenne requise est supérieure ou égale à 12 sur 20.",
+      "mode": "synthèse",
+      "citations": [
+        "DOC-004-01"
+      ],
+      "top3": [
+        "DOC-004-01",
+        "DOC-004-03",
+        "DOC-010-02"
+      ]
+    },
+    {
+      "question_id": "Q05",
+      "question": "Combien d'appareils peuvent se connecter au Wi-Fi X-Campus ?",
+      "reponse_attendue": "La connexion est limitée à trois appareils par étudiant.",
+      "source_attendue": "DOC-005",
+      "type": "standard",
+      "baseline": "Le nombre d'appareils qui peuvent se connecter au Wi-Fi X-Campus dépend du type de réseau et de la capacité du point de connexion, mais en général, il est possible de connecter plusieurs appareils simultanément. \n\nSi tu as besoin d'une réponse plus précise, il serait utile de consulter les spécifications techniques du réseau X-Campus.",
+      "rag": "Le réseau Wi-Fi « Université-X » est accessible dans tous les bâtiments. La connexion est limitée à trois appareils par étudiant.",
+      "mode": "extraits",
+      "citations": [
+        "DOC-005-03"
+      ],
+      "top3": [
+        "DOC-005-03",
+        "DOC-007-04",
+        "DOC-005-02"
+      ]
+    },
+    {
+      "question_id": "Q06",
+      "question": "Que faire si j'ai perdu l'accès à mon compte étudiant ?",
+      "reponse_attendue": "Contacter le support informatique ; le délai de rétablissement est de 48 heures ouvrées.",
+      "source_attendue": "DOC-005",
+      "type": "standard",
+      "baseline": "Si tu as perdu l'accès à ton compte étudiant, il est recommandé de contacter l'administration de l'université pour demander l'ouverture de nouveau accès ou la récupération des données. En cas de perte complète, il peut être nécessaire de consulter les documents de l'université ou de demander une révision des droits.",
+      "rag": "En cas de perte d'accès, l'étudiant doit contacter le support informatique. Le délai de rétablissement est de 48 heures ouvrées.",
+      "mode": "extraits",
+      "citations": [
+        "DOC-005-04"
+      ],
+      "top3": [
+        "DOC-005-04",
+        "DOC-005-01",
+        "DOC-007-04"
+      ]
+    },
+    {
+      "question_id": "Q07",
+      "question": "Quelle est la durée minimale d'un stage de licence ?",
+      "reponse_attendue": "12 semaines minimum.",
+      "source_attendue": "DOC-006",
+      "type": "standard",
+      "baseline": "La durée minimale d'un stage de licence varie selon les universités et les programmes, mais généralement elle se situe entre 4 et 6 mois.",
+      "rag": "La durée minimale d'un stage de licence est de 12 semaines.",
+      "mode": "synthèse",
+      "citations": [
+        "DOC-006-01"
+      ],
+      "top3": [
+        "DOC-006-01",
+        "DOC-006-03",
+        "DOC-006-04"
+      ]
+    },
+    {
+      "question_id": "Q08",
+      "question": "La bibliothèque est-elle ouverte le samedi 3 octobre 2026 ?",
+      "reponse_attendue": "Non, elle sera fermée ce jour-là en raison de travaux.",
+      "source_attendue": "DOC-010",
+      "type": "multi-documents",
+      "baseline": "Je ne peux pas savoir si la bibliothèque est ouverte le samedi 3 octobre 2026, car cela dépend des horaires et des restrictions spécifiques de la bibliothèque.  \n\nSi vous souhaitez obtenir des informations précises, je recommande de vérifier le site web de la bibliothèque ou de contacter leur service client.",
+      "rag": "En raison de travaux, la bibliothèque sera fermée le samedi 3 octobre 2026. En temps normal, la bibliothèque est ouverte du Dimanche au Jeudi de 8 h à 20 h et le samedi de 9 h à 17 h.",
+      "mode": "extraits",
+      "citations": [
+        "DOC-010-01",
+        "DOC-007-01"
+      ],
+      "top3": [
+        "DOC-010-01",
+        "DOC-007-01",
+        "DOC-010-03"
+      ]
+    },
+    {
+      "question_id": "Q09",
+      "question": "Un étudiant salarié avec un revenu familial inférieur à 15 000 dinars peut-il demander une aide complémentaire ?",
+      "reponse_attendue": "Oui, sous réserve de fournir un contrat de travail et un justificatif de revenu.",
+      "source_attendue": "DOC-004",
+      "type": "standard",
+      "baseline": "Oui, un étudiant salarié avec un revenu familial inférieur à 15 000 dinars peut demander une aide complémentaire, à condition de remplir les critères spécifiques de l'État. \n\nIl est recommandé de consulter le site de l'État ou un conseiller pour vérifier les détails spécifiques.",
+      "rag": "Le texte parle de revenu mensuel sans préciser qu’il s’agit du revenu familial. Les étudiants salariés dont le revenu mensuel est inférieur à 15000 dinars peuvent demander une aide complémentaire, sous réserve de fournir une attestation de travail et un justificatif de revenu.",
+      "mode": "extraits",
+      "citations": [
+        "DOC-004-04"
+      ],
+      "top3": [
+        "DOC-004-04",
+        "DOC-004-01",
+        "DOC-004-03"
+      ]
+    },
+    {
+      "question_id": "Q10",
+      "question": "Puis-je emprunter 12 livres à la bibliothèque ?",
+      "reponse_attendue": "Non, la limite est de 3 documents pour une durée de 21 jours.",
+      "source_attendue": "DOC-007",
+      "type": "standard",
+      "baseline": "Tu peux emprunter 12 livres à la bibliothèque, mais il faut vérifier les règles de l'institution concernant le nombre de livres que l'on peut emprunter à la fois.",
+      "rag": "Non. Les étudiants peuvent emprunter jusqu'à 3 documents pour une durée de 21 jours. Le renouvellement est possible deux fois, sauf si le document est réservé par un autre usager.",
+      "mode": "extraits",
+      "citations": [
+        "DOC-007-02"
+      ],
+      "top3": [
+        "DOC-007-02",
+        "DOC-007-03",
+        "DOC-007-01"
+      ]
+    },
+    {
+      "question_id": "Q11",
+      "question": "L'université peut-elle me demander mon mot de passe par courriel ?",
+      "reponse_attendue": "Non. L'université ne demande jamais de mot de passe.",
+      "source_attendue": "DOC-009",
+      "type": "standard",
+      "baseline": "Non, l'université ne peut pas te demander votre mot de passe par courriel sans votre consentement explicite et écrit. \n\nSi vous avez des doutes, consultez le règlement de l'université ou contactez son service client.",
+      "rag": "Non, l'université ne peut pas vous demander votre mot de passe par courriel, car elle ne vous le demande jamais et les étudiants ne doivent jamais communiquer leur mot de passe par courriel ou téléphone.",
+      "mode": "synthèse",
+      "citations": [
+        "DOC-009-01"
+      ],
+      "top3": [
+        "DOC-009-01",
+        "DOC-005-02",
+        "DOC-005-01"
+      ]
+    },
+    {
+      "question_id": "Q12",
+      "question": "Que se passe-t-il si je suis absent à un examen sans justificatif ?",
+      "reponse_attendue": "L'absence non justifiée entraîne la note de zéro.",
+      "source_attendue": "DOC-003",
+      "type": "standard",
+      "baseline": "Si tu es absent à un examen sans justificatif, tu risques de perdre la chance de réussir, et tu pourras être sanctionné par l'enseignant.",
+      "rag": "Si vous êtes absent à un examen sans justificatif, vous recevez une note de zéro.",
+      "mode": "synthèse",
+      "citations": [
+        "DOC-003-03"
+      ],
+      "top3": [
+        "DOC-003-03",
+        "DOC-001-02",
+        "DOC-001-04"
+      ]
+    },
+    {
+      "question_id": "Q13",
+      "question": "Quand a lieu la session de rattrapage ?",
+      "reponse_attendue": "En Fevrier.",
+      "source_attendue": "DOC-003",
+      "type": "standard",
+      "baseline": "La session de rattrapage se déroule généralement en fin de session académique, généralement en décembre, mais cela peut varier selon l'université. \n\nSi tu as besoin de plus de détails, je peux te les préciser.",
+      "rag": "La session de rattrapage a lieu en Février.",
+      "mode": "synthèse",
+      "citations": [
+        "DOC-003-02"
+      ],
+      "top3": [
+        "DOC-003-02",
+        "DOC-001-04",
+        "DOC-003-01"
+      ]
+    },
+    {
+      "question_id": "Q14",
+      "question": "Quelle est la politique de l'université concernant les fusées étudiantes ?",
+      "reponse_attendue": "Information non disponible dans les documents fournis.",
+      "source_attendue": "",
+      "type": "hors_sujet",
+      "baseline": "L'université ne dispose pas de politiques spécifiques concernant les fusées étudiantes, car cela relève du domaine de la physique et de l'ingénierie. Il n'y a pas de réglementations ou de restrictions spécifiques en matière de fusées étudiantes dans les universités.",
+      "rag": "Information non disponible dans les documents fournis.",
+      "mode": "refus",
+      "citations": [],
+      "top3": [
+        "DOC-009-01",
+        "DOC-009-03",
+        "DOC-001-04"
+      ]
+    },
+    {
+      "question_id": "Q15",
+      "question": "Puis-je obtenir une bourse si mon justificatif de revenu manque ?",
+      "reponse_attendue": "Non. Sans justificatif de revenu, la demande est considérée comme incomplète.",
+      "source_attendue": "DOC-004",
+      "type": "standard",
+      "baseline": "Non, il est impossible de obtenir une bourse si votre justificatif de revenu manque. Vous devriez vérifier les exigences spécifiques de la bourse que vous souhaitez obtenir.",
+      "rag": "Non, si votre justificatif de revenu manque, la demande est considérée comme incomplète et vous ne pouvez pas obtenir une bourse.",
+      "mode": "synthèse",
+      "citations": [
+        "DOC-004-02"
+      ],
+      "top3": [
+        "DOC-004-02",
+        "DOC-004-01",
+        "DOC-004-04"
+      ]
+    }
+  ]
+}
