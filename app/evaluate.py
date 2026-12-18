@@ -9,6 +9,7 @@ from . import models
 from .index import similarities, build, ready
 from .rag import respond
 from .search import rank
+from .rubric import grade
 
 
 def cases():
@@ -54,25 +55,42 @@ def compare(reuse=False):
     for case, control, ranked in zip(tests, baselines, rankings, strict=True):
         if control["question"] != case["question"]:
             raise ValueError("Le cache du LLM seul est périmé.")
+        start = time.perf_counter()
         response = respond(case["question"], ranked)
         cited = [p["id"] for p in response["sources"]]
         row = dict(case, baseline=control["answer"], rag=response["answer"],
-                   mode=response["mode"], citations=cited,
+                   mode=response["mode"], citations=cited, segments=response["segments"],
+                   baseline_seconds=control["seconds"], generation_seconds=round(time.perf_counter()-start, 2),
                    top3=[p["id"] for p in ranked[:3]])
+        row["checks"] = grade(row)
         results.append(row)
         print(row["question_id"], row["rag"], cited, flush=True)
+    save_results(results)
+
+
+def save_results(results):
+    """Agréger les mesures sans réinterroger le modèle."""
     known = [r for r in results if r["source_attendue"]]
     unknown = [r for r in results if not r["source_attendue"]]
+
     def hits(field):
         return sum(any(s.startswith(r["source_attendue"]+"-") for s in r[field]) for r in known)
+
     metrics = dict(known=len(known), unknown=len(unknown), top3=hits("top3"),
                    citations=hits("citations"), refusals=sum(r["mode"] == "refus" for r in unknown),
                    false_refusals=sum(r["mode"] == "refus" for r in known))
+    metrics["complete_sources"] = sum(not r["checks"]["missing"] for r in known)
+    for system in ("baseline", "rag"):
+        metrics[system+"_markers"] = sum(sum(r["checks"][system]) for r in results)
+    metrics["total_markers"] = sum(len(r["checks"]["rag"]) for r in results)
+    metrics["total"] = len(results)
     report = dict(generator=models.CHAT, embedding=models.EMBED, corpus=fingerprint(),
                   metrics=metrics, results=results)
     path = ROOT / "evaluation" / "resultats.json"
     path.parent.mkdir(exist_ok=True)
-    path.write_text(json.dumps(report, indent=2, ensure_ascii=False)+"\n", encoding="utf8")
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(report, indent=2, ensure_ascii=False)+"\n", encoding="utf8")
+    tmp.replace(path)
     print(metrics)
 
 

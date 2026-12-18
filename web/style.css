@@ -65,6 +65,47 @@ blockquote{border-left:3px solid #9cbcaf;margin:0 20px 20px;padding:0 15px;color
 .compact .hero{display:none}
 .compact form{margin-top:0}
 #result h2{margin-top:19px}
+:focus-visible{outline:3px solid #97804c;outline-offset:3px}
+textarea:focus-visible{outline:none}
+.box>small{display:block;margin-top:12px}
+.box>small:first-child{font-weight:600;font-size:15px;margin:0 0 12px}
+.box.featured p{font-size:17px;line-height:1.8}
+.cite{display:inline-flex;justify-content:center;vertical-align:middle;background:#dcefe5;color:#07544c;margin-right:4px;width:23px;height:23px;border-radius:7px;padding:0;font-size:13px}
+.cite:hover{color:white}
+.link,.link:hover{display:block;font-size:14px;text-align:left;padding:7px 0;background:transparent;color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.link:hover{color:#102921}
+.actions,.barline{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.actions{margin:16px 0}
+.actions .secondary{margin:0}
+#history{margin-top:24px}
+#history button{margin:0 20px 12px}
+#count{margin:0 0 12px}
+mark{background:#ffefb7}
+dialog{width:min(720px,94vw);padding:0;border-radius:18px;border:1px solid var(--line);color:var(--ink)}
+body:has(dialog[open]){overflow:hidden}
+dialog::backdrop{background:#082d2880}
+dialog .row{padding:16px 20px;border-bottom:1px solid var(--line);gap:10px}
+dialog h2{margin:0}
+#readerText{padding:18px;max-height:67vh;overflow:auto}
+#readerText div{padding:15px;margin-top:12px;border-left:4px solid transparent}
+#readerText .selected{background:#e9f5ec;border-color:var(--teal)}
+#readerText p{color:var(--ink)}
+small{overflow-wrap:anywhere}
+.barline{margin:8px 0 12px;font-size:14px}
+.barline span{width:96px}
+progress{width:40%;flex:1;accent-color:#638581}
+.barline:last-of-type progress{accent-color:var(--teal)}
+#comparison select{white-space:nowrap;text-overflow:ellipsis}
+#status:not(:empty){border-left:4px solid var(--teal)}
+@media(min-width:801px) and (max-height:830px){
+ .bar{height:67px}
+ main{padding:23px 0 35px}
+ .hero{padding:7px 0 16px;background-size:auto 100%}
+ h1{font-size:54px;margin:8px 0 10px}
+ form{padding:15px 18px 13px;margin-bottom:18px}
+ textarea{font-size:18px;margin-bottom:2px}
+ .example{padding:12px 16px}
+}
 #result .box h2{margin-top:0}
 #stats{flex-wrap:wrap}
 @media(max-width:800px){

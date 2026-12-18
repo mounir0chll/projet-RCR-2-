@@ -7,6 +7,7 @@ import pytest
 from app import index, rag
 from app.corpus import CORPUS, ROOT, metadata, passages, read_text, fingerprint
 from app.evaluate import cases
+from app.rubric import grade
 from app.search import rank, terms
 
 ROWS = list(passages())
@@ -46,8 +47,9 @@ def test_vector_index_and_rollback(tmp_path, monkeypatch):
     with closing(index.connect(path)) as db:
         assert db.execute("SELECT count(*) FROM passages").fetchone()[0] == 39
     monkeypatch.setattr(index, "embed", lambda inputs, keep: [])
+    index.build(path)  # aucun texte modifié, aucun appel à Ollama
     with pytest.raises(ValueError):
-        index.build(path)
+        index.build(path, force=True)
     assert index.ready(path)
     monkeypatch.setattr(index, "VERSION", "new")
     assert not index.ready(path)
@@ -104,3 +106,9 @@ def test_saved_comparison():
         assert row["baseline"] and row["rag"]
         assert all(k in BY_ID for k in row["citations"] + row["top3"])
         assert bool(row["citations"]) == (row["mode"] != "refus")
+        assert row["checks"] == grade(row)
+        assert {ref for s in row["segments"] for ref in s["ids"]} == set(row["citations"])
+        assert " ".join(s["text"] for s in row["segments"]) == row["rag"]
+    for method in ("rag","baseline"):
+        total = sum(sum(r["checks"][method]) for r in saved["results"])
+        assert saved["metrics"][method+"_markers"] == total

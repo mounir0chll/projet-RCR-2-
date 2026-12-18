@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Campus X · Assistant documentaire</title>
+<link rel="icon" href="/campus.svg">
 <link rel="stylesheet" href="/style.css">
 <script src="/app.js" defer></script>
 </head>
@@ -30,11 +31,13 @@
 <h2>Questions suggérées</h2>
 <div class="grid" id="suggestions"></div>
 </div>
+<div id="history"></div>
 </section>
 <section id="corpus" hidden>
 <div class="kicker">Université X</div><h1>Corpus <em>documentaire</em></h1>
 <p>Consultez les textes originaux par document et par section.</p>
 <input type="search" id="filter" placeholder="Filtrer les documents et les passages…" aria-label="Filtrer le corpus">
+<p id="count" role="status"></p>
 <div id="documents"></div>
 </section>
 <section id="comparaison" hidden>
@@ -44,6 +47,10 @@
 <div id="comparison"></div>
 </section>
 </main>
+<dialog id="reader" aria-labelledby="readerTitle">
+<div class="row"><h2 id="readerTitle"></h2><button id="closeReader">Fermer</button></div>
+<div id="readerText"></div>
+</dialog>
 <footer><span>Université X · Corpus fictif</span><span>Qwen3 1.7B <b>+</b> EmbeddingGemma</span></footer>
 </body>
 </html>
